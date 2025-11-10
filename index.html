@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>sevvyn – crafted beats & packs</title>
+  <link rel="icon" href="s_logo.ico">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="preload" href="/public/tapeta.png?v=1" as="image" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true">
+    <img src="./public/tapeta.png?v=1" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="boot" id="boot" aria-live="polite">
+    <div class="boot-logo">
+      <svg class="pixelS" viewBox="0 0 16 16" aria-hidden="true">
+        <rect width="16" height="16" fill="#0b1d14"/>
+        <g fill="#14ff90">
+          <rect x="3" y="3" width="10" height="3"/>
+          <rect x="3" y="6" width="3" height="3"/>
+          <rect x="6" y="8" width="7" height="3"/>
+          <rect x="3" y="11" width="10" height="2"/>
+        </g>
+      </svg>
+      sevvynOS
+    </div>
+    <div class="boot-term">
+      <div class="boot-line" id="b1"></div>
+      <div class="boot-line" id="b2"></div>
+      <div class="boot-line" id="b3"></div>
+      <div class="boot-bar"><div class="boot-fill" id="bfill"></div></div>
+    </div>
+  </div>
+  <div class="mobile-sticky" id="mobile-player" aria-hidden="true">
+    <span id="mplay" class="mini-btn">[▶︎]</span>
+    <span id="mnext" class="mini-btn">[next]</span>
+    <span class="mini-title" id="mtitle" style="overflow:hidden;text-overflow:ellipsis;">[player]</span>
+    <span id="mstate" style="margin-left:6px;"></span>
+    <span id="mhide" class="mini-btn" style="margin-left:auto">[hide]</span>
+  </div>
+  <div class="playerwin" id="player-root">
+    <div class="xpbar" id="pbar">
+      <div class="xptitle"><span class="dot"></span>sevvyn_player.exe</div>
+      <div class="xpbtns">
+        <button id="pmin" title="Minimize">_</button>
+        <button id="pmax" title="Maximize">□</button>
+        <button id="pclose" class="close" title="Close">X</button>
+      </div>
+    </div>
+    <div class="pbody">
+      <div class="np-row">
+        <div class="nowplaying" id="nowPlaying">&gt; [no track loaded]</div>
+        <div class="ptime" id="ptime">00:00 / 00:00</div>
+      </div>
+      <div class="pcontrols" id="pcontrols" aria-label="player controls">
+        <span class="pctrl" tabindex="0" data-act="prev">[prev]</span><span class="psep">|</span>
+        <span class="pctrl" tabindex="0" data-act="play" id="playToggle">[▶︎]</span><span class="psep">|</span>
+        <span class="pctrl" tabindex="0" data-act="next">[next]</span><span class="psep">|</span>
+        <span class="pctrl" tabindex="0" data-act="mute" id="pmute">[mute]</span><span class="psep">|</span>
+        <span class="pctrl" tabindex="0" data-act="vol-">[vol-]</span>
+        <span class="pctrl" tabindex="0" data-act="vol+">[vol+]</span>
+      </div>
+      <div class="bar" id="seekBar" aria-label="Seek">
+        <div class="bar-load" id="loaded"></div>
+        <div class="bar-fill" id="played"></div>
+      </div>
+      <audio id="audio" preload="auto" crossorigin="anonymous"></audio>
+    </div>
+  </div>
+  <div class="xpwin" id="xp-root">
+    <div class="xpbar" id="tbar">
+      <div class="xptitle"><span class="dot red" id="statusDot"></span>sevvyn_terminal.exe</div>
+      <div class="xpbtns">
+        <button id="min" title="Minimize">_</button>
+        <button id="max" title="Maximize">□</button>
+        <button id="close" class="close" title="Close">X</button>
+      </div>
+    </div>
+    <div class="xpbody">
+      <div class="mainview" id="mainview">
+        <div class="menu-vertical">
+          <div class="item" data-section="beats">&gt; [beats]</div>
+          <div class="item" data-section="store">&gt; [store]</div>
+          <div class="item" data-section="info">&gt; [info]</div>
+          <div class="item" data-section="access">&gt; [access] <span class="cursor">▌</span></div>
+        </div>
+        <div id="terminal-output" class="out"></div>
+        <div class="cli"><span class="chev">›</span>
+          <input id="cli-input" autocomplete="off" spellcheck="false" placeholder="type a command (help)" />
+        </div>
+      </div>
+      <div class="pane hidden" id="pane">
+        <div class="pane-chrome">
+          <div class="pane-titlebar"><div class="xptitle"><span class="dot"></span><span id="paneTitle">/</span></div></div>
+          <div class="pane-term" id="paneTerm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dock" id="dock">
+    <div class="brand" aria-hidden="true" title="sevvynOS">sevvynOS</div>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="dockapps">
+      <button class="dockbtn" id="dock-term" title="show/hide terminal">terminal</button>
+      <button class="dockbtn" id="dock-player" title="show/hide player">player</button>
+      <button class="dockbtn" id="dock-theme" title="toggle theme">theme</button>
+    </div>
+    <div class="tray" title="clock"><span id="clock">--:--</span></div>
+  </div>
+  <script src="./tracks.js"></script>
+  <script src="./logic.js"></script>
+</body>
+</html>
